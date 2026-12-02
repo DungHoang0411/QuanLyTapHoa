@@ -25,14 +25,15 @@ Các cửa hàng tạp hóa bán lẻ truyền thống thường có số lượ
 
 ---
 
-## 2. ĐỊNH HƯỚNG CÔNG NGHỆ (TECH STACK)
+## 2. ĐỊNH HƯỚNG CÔNG NGHỆ (TECH STACK - ĐÃ CHỐT)
 
 | Thành phần | Công nghệ lựa chọn | Lý do |
 | :--- | :--- | :--- |
 | **Hệ quản trị CSDL** | **Microsoft SQL Server** | Đáp ứng đúng yêu cầu lập trình T-SQL nâng cao (SP, Trigger, UDF, View, Transaction). |
-| **Ứng dụng (Lựa chọn 1 - Khuyên dùng)** | **C# (.NET WinForms hoặc WPF)** + ADO.NET / Dapper | Rất phù hợp với mô hình phần mềm bán hàng tại quầy; kết nối trực tiếp SQL Server ổn định; dễ gọi Stored Procedure/View; đóng gói Source Code và `ConnectionString` gọn nhẹ. |
-| **Ứng dụng (Lựa chọn 2 - Web)** | **ASP.NET Core MVC** hoặc **Node.js (Express) + React** | Giao diện hiện đại trên trình duyệt; kết nối SQL Server qua `SqlClient` hoặc `mssql` để gọi SP/View. |
-| **Công cụ thiết kế & Báo cáo** | Draw.io / SQL Server Management Studio (SSMS) | Vẽ sơ đồ ERD, thiết kế CSDL, chạy và kiểm thử script `.sql`. |
+| **Backend API** | **Node.js + Express + `mssql`** | Nhẹ, dễ cấu hình; thư viện `mssql` gọi trực tiếp Stored Procedure (`IN`/`OUT`) và View rất tự nhiên. |
+| **Frontend Web** | **React (Vite) + Tailwind CSS + Lucide Icons** | Giao diện hiện đại, tốc độ phát triển nhanh, dễ chia component cho POS bán hàng và CRUD. |
+| **Biểu đồ thống kê** | **Recharts** | Trực quan hóa doanh thu theo tháng, top sản phẩm bán chạy trên Dashboard. |
+| **Công cụ thiết kế & Báo cáo** | Draw.io / SSMS / Postman | Vẽ sơ đồ ERD, chạy & kiểm thử script `.sql`, kiểm thử API. |
 
 ---
 
@@ -138,9 +139,12 @@ Lồng ghép tự nhiên trong các SP, UDF và View:
 TapHoa/
 ├── Database/
 │   └── TapHoaDB.sql              # Script đầy đủ: DDL, Sample Data, SP, UDF, Trigger, View
-├── SourceCode/                   # Mã nguồn ứng dụng (WinForms / WPF / Web)
-│   └── README.md                 # Hướng dẫn cấu hình ConnectionString & cài đặt
+├── Backend/                      # Node.js + Express + mssql API
+│   ├── .env.example              # Mẫu cấu hình ConnectionString SQL Server
+│   └── README.md                 # Hướng dẫn cài đặt & chạy Backend
+├── Frontend/                     # React (Vite) + Tailwind CSS + Recharts
 ├── Docs/
+│   ├── Thiet_Ke_CSDL.md          # Sơ đồ ERD & Mô hình quan hệ 3NF
 │   ├── BaoCao_BTL_TapHoa.docx    # Báo cáo thuyết minh chuẩn quy định
 │   └── Slide_BaoVe_TapHoa.pptx   # Slide thuyết trình (15 - 20 slides)
 └── Tai_Lieu_Phat_Trien.md        # Tài liệu định hướng phát triển dự án

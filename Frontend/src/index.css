@@ -1,0 +1,431 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-cream: #FFF0F5;
+  --ink-dark: #4A192C;
+  --ink-light: #8A3D59;
+  --wood-light: #FFE4EC;
+  --wood-dark: #FFB3C6;
+  --accent-red: #FF5D8F;
+  --accent-orange: #FFA69E;
+  --accent-yellow: #F6D6DF;
+  --accent-green: #52B2A9;
+  --card-bg: #FFFFFF;
+  --input-bg: #FFFFFF;
+
+  --border-color: rgba(74, 25, 44, 0.14);
+  --border-subtle: rgba(74, 25, 44, 0.08);
+  --shadow-solid: 0 10px 30px rgba(74, 25, 44, 0.07);
+  --shadow-hover: 0 20px 40px rgba(74, 25, 44, 0.14);
+  --shadow-sm: 0 4px 12px rgba(74, 25, 44, 0.04);
+  --header-bg: rgba(255, 255, 255, 0.9);
+
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+
+  --radius-box: 16px;
+  --radius-pill: 50rem;
+}
+
+[data-theme="dark"] {
+  --bg-cream: #140d10;
+  --ink-dark: #fff0f5;
+  --ink-light: #d8b8c8;
+  --wood-light: #2b1c24;
+  --wood-dark: #3d2833;
+  --accent-red: #ff85a9;
+  --accent-orange: #ffb8b2;
+  --accent-yellow: #3d2833;
+  --accent-green: #9cd4cd;
+  --card-bg: #2b1c24;
+  --input-bg: rgba(255, 255, 255, 0.05);
+
+  --border-color: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --shadow-solid: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --header-bg: rgba(25, 16, 20, 0.88);
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--ink-dark);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6, .serif-heading {
+  font-family: var(--font-serif);
+  color: var(--ink-dark);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Floating Pill Header (from QuanLyLopHoc) */
+.site-header {
+  position: sticky;
+  top: 1rem;
+  z-index: 40;
+  margin: 1rem 2rem 0 2rem;
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 8px 32px rgba(74, 25, 44, 0.06);
+  border-radius: var(--radius-pill);
+  padding: 0.55rem 1.15rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    margin: 0.75rem 1rem 0 1rem;
+    padding: 0.5rem 0.9rem;
+  }
+}
+
+.site-logo {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--accent-red);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-left: 0.35rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.site-content {
+  flex-grow: 1;
+  padding: 2rem 2.5rem;
+  max-width: 1420px;
+  margin: 0 auto;
+  width: 100%;
+  animation: pageFadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (max-width: 768px) {
+  .site-content {
+    padding: 1.25rem 1rem;
+  }
+}
+
+.site-footer {
+  background: transparent;
+  padding: 2rem 1rem;
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+/* Neo Buttons (from QuanLyLopHoc) */
+.neo-btn {
+  background-color: var(--card-bg);
+  color: var(--ink-dark);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-box);
+  padding: 0.55rem 1.15rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.neo-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(74, 25, 44, 0.1);
+  background-color: var(--wood-light);
+  border-color: var(--wood-dark);
+}
+
+.neo-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.neo-btn-primary {
+  background-color: var(--accent-red) !important;
+  color: #ffffff !important;
+  border-color: var(--accent-red) !important;
+  box-shadow: 0 6px 18px rgba(255, 93, 143, 0.28) !important;
+}
+
+.neo-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(255, 93, 143, 0.38) !important;
+}
+
+.nav-pill {
+  box-shadow: none;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: var(--radius-pill);
+  padding: 0.5rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--ink-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.nav-pill:hover {
+  background: var(--wood-light);
+}
+
+.nav-pill.active {
+  background: var(--wood-light);
+  color: var(--accent-red);
+}
+
+[data-theme="dark"] .nav-pill.active {
+  background: var(--ink-dark);
+  color: var(--bg-cream);
+}
+
+.circle-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card-bg);
+  color: var(--ink-dark);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-size: 1.15rem;
+}
+
+.circle-btn:hover {
+  transform: translateY(-2px);
+  background: var(--wood-light);
+}
+
+/* Cards & Widgets (from QuanLyLopHoc) */
+.widget, .course-card, .floating-cart {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-solid);
+  border-radius: var(--radius-box);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.widget-hover:hover, .course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent-red);
+}
+
+.widget-primary {
+  background: var(--accent-red) !important;
+  color: #ffffff !important;
+  border-color: var(--accent-red) !important;
+}
+
+.widget-primary h1, .widget-primary h2, .widget-primary h3, .widget-primary h4, .widget-primary h5, .widget-primary h6 {
+  color: #ffffff !important;
+}
+
+/* Search Pill Bar (from course_registration.blade.php) */
+.search-pill {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  padding: 0.4rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-pill input {
+  border: none;
+  outline: none;
+  flex-grow: 1;
+  padding: 0.55rem 0.25rem;
+  font-size: 0.95rem;
+  color: var(--ink-dark);
+  background: transparent;
+}
+
+.search-pill input::placeholder {
+  color: var(--ink-light);
+  opacity: 0.75;
+}
+
+/* Form Controls */
+.learnm-input {
+  width: 100%;
+  padding: 0.68rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background-color: var(--input-bg);
+  color: var(--ink-dark);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.learnm-input:focus {
+  border-color: var(--accent-red);
+  box-shadow: 0 0 0 3px rgba(255, 93, 143, 0.15);
+}
+
+[data-theme="dark"] select.learnm-input option {
+  background-color: #2b1c24;
+  color: #fff0f5;
+}
+
+/* Dashed Header Table (from QuanLyLopHoc) */
+.learnm-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.learnm-table thead tr {
+  border-bottom: 2px dashed var(--border-color);
+  color: var(--ink-light);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.learnm-table th {
+  padding: 0.75rem 0.85rem 0.9rem 0.85rem;
+  font-weight: 700;
+}
+
+.learnm-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.2s ease;
+}
+
+.learnm-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.learnm-table tbody tr:hover {
+  background-color: rgba(255, 93, 143, 0.04);
+}
+
+.learnm-table td {
+  padding: 0.95rem 0.85rem;
+}
+
+/* Badges */
+.code-badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  background: rgba(255, 93, 143, 0.12);
+  color: var(--accent-red);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.price-badge {
+  background: var(--accent-yellow);
+  color: var(--accent-red);
+  font-weight: 800;
+  padding: 0.3rem 0.7rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+}
+
+/* Abstract Login Blobs */
+.bg-blob-1, .bg-blob-2 {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.bg-blob-1 {
+  width: 420px;
+  height: 420px;
+  background: var(--accent-yellow);
+  top: -100px;
+  left: -100px;
+}
+
+.bg-blob-2 {
+  width: 340px;
+  height: 340px;
+  background: var(--accent-orange);
+  bottom: -60px;
+  right: -60px;
+}
+
+[data-theme="dark"] .bg-blob-1 {
+  background: rgba(255, 93, 143, 0.18);
+}
+
+[data-theme="dark"] .bg-blob-2 {
+  background: rgba(131, 197, 190, 0.16);
+}
+
+@keyframes pageFadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(138, 61, 89, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(138, 61, 89, 0.45);
+}
